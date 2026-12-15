@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<!--
+  Kucuk topoloji - IP adres plani (Ipv4NetworkConfigurator)
+  AS65001: 10.1.0.0/16   AS65002: 10.2.0.0/16   eBGP linkleri: 192.168.0.0/16
+  Router-router linkleri /30, host aglari /24.
+  Adresler BGP XML'de kullanildigi icin sabit (elle) verildi.
+-->
+<config>
+  <!-- ============ AS65001 ============ -->
+  <!-- Laptop0 (video kaynagi) agi -->
+  <interface hosts="Laptop0" towards="Router0" address="10.1.100.2" netmask="255.255.255.0"/>
+  <interface hosts="Router0" towards="Laptop0" address="10.1.100.1" netmask="255.255.255.0"/>
+
+  <!-- Router0 - Router1 -->
+  <interface hosts="Router0" towards="Router1" address="10.1.1.1" netmask="255.255.255.252"/>
+  <interface hosts="Router1" towards="Router0" address="10.1.1.2" netmask="255.255.255.252"/>
+  <!-- Router1 - Router2 -->
+  <interface hosts="Router1" towards="Router2" address="10.1.2.1" netmask="255.255.255.252"/>
+  <interface hosts="Router2" towards="Router1" address="10.1.2.2" netmask="255.255.255.252"/>
+  <!-- Router0 - Router8 -->
+  <interface hosts="Router0" towards="Router8" address="10.1.3.1" netmask="255.255.255.252"/>
+  <interface hosts="Router8" towards="Router0" address="10.1.3.2" netmask="255.255.255.252"/>
+  <!-- Router8 - Router9 -->
+  <interface hosts="Router8" towards="Router9" address="10.1.4.1" netmask="255.255.255.252"/>
+  <interface hosts="Router9" towards="Router8" address="10.1.4.2" netmask="255.255.255.252"/>
+  <!-- Router9 - Router5 -->
+  <interface hosts="Router9" towards="Router5" address="10.1.5.1" netmask="255.255.255.252"/>
+  <interface hosts="Router5" towards="Router9" address="10.1.5.2" netmask="255.255.255.252"/>
+  <!-- Router2 - Router5 (iBGP de bu link uzerinden) -->
+  <interface hosts="Router2" towards="Router5" address="10.1.6.1" netmask="255.255.255.252"/>
+  <interface hosts="Router5" towards="Router2" address="10.1.6.2" netmask="255.255.255.252"/>
+
+  <!-- ============ AS65002 ============ -->
+  <!-- Router3 - Router6 -->
+  <interface hosts="Router3" towards="Router6" address="10.2.1.1" netmask="255.255.255.252"/>
+  <interface hosts="Router6" towards="Router3" address="10.2.1.2" netmask="255.255.255.252"/>
+  <!-- Router6 - Router4 -->
+  <interface hosts="Router6" towards="Router4" address="10.2.2.1" netmask="255.255.255.252"/>
+  <interface hosts="Router4" towards="Router6" address="10.2.2.2" netmask="255.255.255.252"/>
+  <!-- Router7 - Router6 -->
+  <interface hosts="Router7" towards="Router6" address="10.2.3.1" netmask="255.255.255.252"/>
+  <interface hosts="Router6" towards="Router7" address="10.2.3.2" netmask="255.255.255.252"/>
+  <!-- Router7 - Router4 -->
+  <interface hosts="Router7" towards="Router4" address="10.2.4.1" netmask="255.255.255.252"/>
+  <interface hosts="Router4" towards="Router7" address="10.2.4.2" netmask="255.255.255.252"/>
+  <!-- Laptop1 (video alicisi) agi -->
+  <interface hosts="Router4" towards="Laptop1" address="10.2.100.1" netmask="255.255.255.0"/>
+  <interface hosts="Laptop1" towards="Router4" address="10.2.100.2" netmask="255.255.255.0"/>
+
+  <!-- ============ eBGP linkleri ============ -->
+  <!-- Router2 - Router3 (ana cikis) -->
+  <interface hosts="Router2" towards="Router3" address="192.168.1.1" netmask="255.255.255.252"/>
+  <interface hosts="Router3" towards="Router2" address="192.168.1.2" netmask="255.255.255.252"/>
+  <!-- Router5 - Router3 -->
+  <interface hosts="Router5" towards="Router3" address="192.168.2.1" netmask="255.255.255.252"/>
+  <interface hosts="Router3" towards="Router5" address="192.168.2.2" netmask="255.255.255.252"/>
+  <!-- Router5 - Router7 -->
+  <interface hosts="Router5" towards="Router7" address="192.168.3.1" netmask="255.255.255.252"/>
+  <interface hosts="Router7" towards="Router5" address="192.168.3.2" netmask="255.255.255.252"/>
+
+  <!-- Host'larin varsayilan rotasi: tek arayuzleri (ppp0) uzerinden -->
+  <route hosts="Laptop0 Laptop1" destination="*" netmask="0.0.0.0" interface="ppp0"/>
+</config>
