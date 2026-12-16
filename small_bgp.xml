@@ -14,7 +14,7 @@
   <AS id="65001">
     <!-- Router2: ana cikis. R5'e gonderdigi route'lar LOCAL_PREF 600 -->
     <Router interAddr="10.1.6.1">
-      <Neighbor address="10.1.6.2" nextHopSelf="true" localPreference="600"/>
+      <Neighbor address="10.1.6.2" nextHopSelf="true" localPreference="200"/>
     </Router>
     <!-- Router5: yedek cikis. R2'ye gonderdigi route'lar LOCAL_PREF 50.
          ONEMLI: 100'den (kendi eBGP route'larinin varsayilan LOCAL_PREF'i) dusuk olmali.
@@ -29,7 +29,7 @@
   <AS id="65002">
     <!-- Router3: ana giris -->
     <Router interAddr="10.2.1.1">
-      <Neighbor address="10.2.3.1" nextHopSelf="true" localPreference="600"/>
+      <Neighbor address="10.2.3.1" nextHopSelf="true" localPreference="200"/>
     </Router>
     <!-- Router7: yedek giris (Router3 ile dogrudan link yok, iBGP OSPF uzerinden) -->
     <!-- LOCAL_PREF 50: Router5 ile ayni sebep (R3 <-> R7 dongusunu onler) -->
