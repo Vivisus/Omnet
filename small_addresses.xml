@@ -58,6 +58,6 @@
   <interface hosts="Router5" towards="Router7" address="192.168.3.1" netmask="255.255.255.252"/>
   <interface hosts="Router7" towards="Router5" address="192.168.3.2" netmask="255.255.255.252"/>
 
-  <!-- Host'larin varsayilan rotasi: tek arayuzleri (ppp0) uzerinden -->
-  <route hosts="Laptop0 Laptop1" destination="*" netmask="0.0.0.0" interface="ppp0"/>
+  <!-- Host'larin varsayilan rotasi: tek arayuzleri (eth0, Ethernet) uzerinden -->
+  <route hosts="Laptop0 Laptop1" destination="*" netmask="0.0.0.0" interface="eth0"/>
 </config>
