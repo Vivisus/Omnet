@@ -30,13 +30,15 @@
 // iBGP oturumlari (BGP XML'de tanimlanacak):
 //   AS65001: Router2-Router5   AS65002: Router3-Router7 (dogrudan link yok, OSPF uzerinden)
 
-package bil4045.simulations;
+package omnetprojesi.simulations;
 
 import inet.common.scenario.ScenarioManager;
 import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
 import inet.node.inet.Router;
 import inet.node.inet.StandardHost;
 import ned.DatarateChannel;
+import inet.visualizer.canvas.integrated.IntegratedCanvasVisualizer;
+import inet.node.ethernet.Eth100M;
 
 network SmallTopology
 {
@@ -67,6 +69,9 @@ network SmallTopology
         scenarioManager: ScenarioManager {
             @display("p=60,110");
         }
+        visualizer: IntegratedCanvasVisualizer {
+            @display("p=60,180");
+        }
 
         // ---------------- AS65001 (kaynak) ----------------
         Laptop0: StandardHost { @display("p=100,300;i=device/laptop"); } // video kaynagi
@@ -86,8 +91,8 @@ network SmallTopology
 
     connections:
         // Erisim linkleri
-        Laptop0.pppg++ <--> AccessLink <--> Router0.pppg++;
-        Router4.pppg++ <--> AccessLink <--> Laptop1.pppg++;
+        Laptop0.ethg++ <--> Eth100M <--> Router0.ethg++;
+		Router4.ethg++ <--> Eth100M <--> Laptop1.ethg++;
 
         // AS65001 ici (OSPF)
         Router0.pppg++ <--> IntraLink <--> Router1.pppg++;
