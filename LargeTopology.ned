@@ -27,13 +27,14 @@
 // NOT: OSPF cost'lari ve BGP ayarlari (LOCAL_PREF vb.) config XML
 //      dosyalarinda verilecek. Link gecikmeleri asagidaki kanallarda.
 
-package bil4045.simulations;
+package omnetprojesi.simulations;
 
 import inet.common.scenario.ScenarioManager;
 import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
 import inet.node.inet.Router;
 import inet.node.inet.StandardHost;
 import ned.DatarateChannel;
+import inet.node.ethernet.Eth100M;
 
 network LargeTopology
 {
@@ -89,8 +90,8 @@ network LargeTopology
 
     connections:
         // Erisim linkleri
-        PC2.pppg++ <--> AccessLink <--> R1.pppg++;
-        R6.pppg++ <--> AccessLink <--> PC3.pppg++;
+        PC2.ethg++ <--> Eth100M <--> R1.ethg++;
+		R6.ethg++ <--> Eth100M <--> PC3.ethg++;
 
         // AS65001 ici (OSPF)
         R1.pppg++ <--> IntraLink <--> R2.pppg++;
