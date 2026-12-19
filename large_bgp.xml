@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<!--
+  Buyuk topoloji - BGP yapilandirmasi
+
+  Tasarim:
+  - AS65001 (R3, R4) ve AS65002 (R5, R8): iBGP YOK. Her sinir router'i eBGP ile
+    ogrendigi dis aglari OSPF'e aktarir (redistributeInternal), AS ici dagitimi OSPF
+    yapar; hangi cikisin kullanilacagina OSPF mesafesi karar verir (hot-potato).
+    Sebep: INET 4.7, en iyi yol iBGP'den ogrenilen bir yola degistiginde eski iBGP
+    duyurusunu geri cekmiyor. R5 coktugunde R3 ve R4 eBGP yollarini ayni anda
+    kaybettigi icin, aralarinda iBGP olsaydi birbirlerinin bayat duyurularini
+    kullanip kalici bir yonlendirme dongusune gireceklerdi.
+  - AS65003 (transit): R9 - R14 arasinda iBGP VAR. Transit AS'nin bir uctan ogrendigi
+    yolu (AS2'nin aglari, R14'ten) diger uca (R9 -> R4) iletebilmesi icin gerekli.
+    R14 -> R9 LOCAL_PREF 150: R9, AS2'ye kendi AS'si uzerinden giden kisa yolu
+    (AS_PATH 65002), AS1 uzerinden giden yola (65001 65002, varsayilan LOCAL_PREF 100)
+    tercih eder. R9 -> R14 LOCAL_PREF 50: R14 kendi eBGP yolunu (100) tercih eder.
+    Boylece iki router da birbirine bagimli olmaz ve INET hatasi tetiklenmez.
+  - AS65001'de DenyASOUT 65002: AS1 transit AS degildir (gerekce asagida).
+  - interAddr: router'i tanimlayan, AS icindeki bir adresi.
+  Timer'lar (holdTime, keepAliveTime, startDelay) omnetpp.ini'de.
+-->
+<BGPConfig>
+
+  <AS id="65001">
+    <Router interAddr="10.1.4.1"/>   <!-- R3: ana cikis -->
+    <Router interAddr="10.1.4.2"/>   <!-- R4: yedek cikis (AS2'ye dogrudan ve AS3 uzerinden) -->
+    <!-- Transit yasagi: AS1, AS_PATH'inde AS65002 gecen route'lari disariya duyurmaz.
+         AS1 bir musteri AS'sidir; saglayicilari (AS2, AS3) arasinda transit vermez.
+         Bu filtre olmadan R9, AS2'nin aglarini once R4'ten ogrenip AS3'un OSPF'ine
+         aktariyor; R14'ten daha iyi yol gelince bu bilgi INET'te geri cekilmedigi icin
+         AS3 icinde R9 <-> R10 yonlendirme dongusu olusuyordu (S5b). -->
+    <DenyASOUT>65002</DenyASOUT>
+  </AS>
+
+  <AS id="65002">
+    <Router interAddr="10.2.1.1"/>   <!-- R5: AS1'e bakan sinir router'i -->
+    <Router interAddr="10.2.4.2"/>   <!-- R8: AS3'e bakan sinir router'i -->
+  </AS>
+
+  <AS id="65003">
+    <!-- R9: AS1'e bakan sinir router'i -->
+    <Router interAddr="10.3.1.1">
+      <Neighbor address="10.3.6.2" nextHopSelf="true" localPreference="50"/>
+    </Router>
+    <!-- R14: AS2'ye bakan sinir router'i (R9 ile dogrudan link yok, iBGP OSPF uzerinden) -->
+    <Router interAddr="10.3.6.2">
+      <Neighbor address="10.3.1.1" nextHopSelf="true" localPreference="150"/>
+    </Router>
+  </AS>
+
+  <!-- eBGP: R3 - R5 (ana yol) -->
+  <Session id="1">
+    <Router exterAddr="192.168.1.1"/>
+    <Router exterAddr="192.168.1.2"/>
+  </Session>
+
+  <!-- eBGP: R4 - R5 -->
+  <Session id="2">
+    <Router exterAddr="192.168.2.1"/>
+    <Router exterAddr="192.168.2.2"/>
+  </Session>
+
+  <!-- eBGP: R4 - R9 (AS1 - AS3) -->
+  <Session id="3">
+    <Router exterAddr="192.168.3.1"/>
+    <Router exterAddr="192.168.3.2"/>
+  </Session>
+
+  <!-- eBGP: R8 - R14 (AS2 - AS3) -->
+  <Session id="4">
+    <Router exterAddr="192.168.4.1"/>
+    <Router exterAddr="192.168.4.2"/>
+  </Session>
+
+</BGPConfig>

@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<!--
+  Buyuk topoloji - OSPF yapilandirmasi (her AS'de Area 0.0.0.0)
+  - Router-router linkleri: cost 10; AS65001'de R1-R4 yedek yol: cost 30
+    (R1 -> R3: R2 uzerinden 20, R4 uzerinden 40 -> esitlik yok, ana yol R1-R2-R3)
+  - Host'a bakan arayuzler: BroadcastInterface + Passive (ag stub olarak duyurulur)
+  - eBGP linkleri: NoOSPF
+  Timer'lar omnetpp.ini'de.
+-->
+<OSPFASConfig>
+
+  <!-- ================= AS65001 ================= -->
+  <Router name="R1" RFC1583Compatible="true">
+    <BroadcastInterface toward="PC2" interfaceMode="Passive" interfaceOutputCost="1"/>
+    <PointToPointInterface toward="R2" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R4" interfaceOutputCost="30"/>
+  </Router>
+  <Router name="R2" RFC1583Compatible="true">
+    <PointToPointInterface toward="R1" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R3" interfaceOutputCost="10"/>
+  </Router>
+  <Router name="R3" RFC1583Compatible="true">
+    <PointToPointInterface toward="R2" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R4" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R5" interfaceMode="NoOSPF"/>
+  </Router>
+  <Router name="R4" RFC1583Compatible="true">
+    <PointToPointInterface toward="R1" interfaceOutputCost="30"/>
+    <PointToPointInterface toward="R3" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R5" interfaceMode="NoOSPF"/>
+    <PointToPointInterface toward="R9" interfaceMode="NoOSPF"/>
+  </Router>
+
+  <!-- ================= AS65002 ================= -->
+  <Router name="R5" RFC1583Compatible="true">
+    <PointToPointInterface toward="R6" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R7" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R3" interfaceMode="NoOSPF"/>
+    <PointToPointInterface toward="R4" interfaceMode="NoOSPF"/>
+  </Router>
+  <Router name="R6" RFC1583Compatible="true">
+    <BroadcastInterface toward="PC3" interfaceMode="Passive" interfaceOutputCost="1"/>
+    <PointToPointInterface toward="R5" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R7" interfaceOutputCost="10"/>
+  </Router>
+  <Router name="R7" RFC1583Compatible="true">
+    <PointToPointInterface toward="R5" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R6" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R8" interfaceOutputCost="10"/>
+  </Router>
+  <Router name="R8" RFC1583Compatible="true">
+    <PointToPointInterface toward="R7" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R14" interfaceMode="NoOSPF"/>
+  </Router>
+
+  <!-- ================= AS65003 ================= -->
+  <Router name="R9" RFC1583Compatible="true">
+    <PointToPointInterface toward="R10" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R4" interfaceMode="NoOSPF"/>
+  </Router>
+  <Router name="R10" RFC1583Compatible="true">
+    <PointToPointInterface toward="R9" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R11" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R12" interfaceOutputCost="10"/>
+  </Router>
+  <Router name="R11" RFC1583Compatible="true">
+    <PointToPointInterface toward="R10" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R13" interfaceOutputCost="10"/>
+  </Router>
+  <Router name="R12" RFC1583Compatible="true">
+    <PointToPointInterface toward="R10" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R13" interfaceOutputCost="10"/>
+  </Router>
+  <Router name="R13" RFC1583Compatible="true">
+    <PointToPointInterface toward="R11" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R12" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R14" interfaceOutputCost="10"/>
+  </Router>
+  <Router name="R14" RFC1583Compatible="true">
+    <PointToPointInterface toward="R13" interfaceOutputCost="10"/>
+    <PointToPointInterface toward="R8" interfaceMode="NoOSPF"/>
+  </Router>
+
+</OSPFASConfig>

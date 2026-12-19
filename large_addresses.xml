@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<!--
+  Buyuk topoloji - IP adres plani (Ipv4NetworkConfigurator)
+  AS65001: 10.1.0.0/16   AS65002: 10.2.0.0/16   AS65003: 10.3.0.0/16   eBGP: 192.168.0.0/16
+  Router-router linkleri /30, host aglari /24 (kucuk topolojiyle ayni host adresleri:
+  PC2 = 10.1.100.2, PC3 = 10.2.100.2; boylece ayni TAP arayuzleri ve VLC scriptleri kullanilir).
+-->
+<config>
+  <!-- ============ AS65001 ============ -->
+  <!-- PC2 (video kaynagi) agi -->
+  <interface hosts="PC2" towards="R1" address="10.1.100.2" netmask="255.255.255.0"/>
+  <interface hosts="R1" towards="PC2" address="10.1.100.1" netmask="255.255.255.0"/>
+  <!-- R1 - R2 (ana yol) -->
+  <interface hosts="R1" towards="R2" address="10.1.1.1" netmask="255.255.255.252"/>
+  <interface hosts="R2" towards="R1" address="10.1.1.2" netmask="255.255.255.252"/>
+  <!-- R2 - R3 (ana yol) -->
+  <interface hosts="R2" towards="R3" address="10.1.2.1" netmask="255.255.255.252"/>
+  <interface hosts="R3" towards="R2" address="10.1.2.2" netmask="255.255.255.252"/>
+  <!-- R1 - R4 (yedek yol) -->
+  <interface hosts="R1" towards="R4" address="10.1.3.1" netmask="255.255.255.252"/>
+  <interface hosts="R4" towards="R1" address="10.1.3.2" netmask="255.255.255.252"/>
+  <!-- R3 - R4 -->
+  <interface hosts="R3" towards="R4" address="10.1.4.1" netmask="255.255.255.252"/>
+  <interface hosts="R4" towards="R3" address="10.1.4.2" netmask="255.255.255.252"/>
+
+  <!-- ============ AS65002 ============ -->
+  <!-- R5 - R6 (ana yol) -->
+  <interface hosts="R5" towards="R6" address="10.2.1.1" netmask="255.255.255.252"/>
+  <interface hosts="R6" towards="R5" address="10.2.1.2" netmask="255.255.255.252"/>
+  <!-- R5 - R7 -->
+  <interface hosts="R5" towards="R7" address="10.2.2.1" netmask="255.255.255.252"/>
+  <interface hosts="R7" towards="R5" address="10.2.2.2" netmask="255.255.255.252"/>
+  <!-- R6 - R7 -->
+  <interface hosts="R6" towards="R7" address="10.2.3.1" netmask="255.255.255.252"/>
+  <interface hosts="R7" towards="R6" address="10.2.3.2" netmask="255.255.255.252"/>
+  <!-- R7 - R8 -->
+  <interface hosts="R7" towards="R8" address="10.2.4.1" netmask="255.255.255.252"/>
+  <interface hosts="R8" towards="R7" address="10.2.4.2" netmask="255.255.255.252"/>
+  <!-- PC3 (video alicisi) agi -->
+  <interface hosts="R6" towards="PC3" address="10.2.100.1" netmask="255.255.255.0"/>
+  <interface hosts="PC3" towards="R6" address="10.2.100.2" netmask="255.255.255.0"/>
+
+  <!-- ============ AS65003 (transit) ============ -->
+  <!-- R9 - R10 -->
+  <interface hosts="R9" towards="R10" address="10.3.1.1" netmask="255.255.255.252"/>
+  <interface hosts="R10" towards="R9" address="10.3.1.2" netmask="255.255.255.252"/>
+  <!-- R10 - R11 -->
+  <interface hosts="R10" towards="R11" address="10.3.2.1" netmask="255.255.255.252"/>
+  <interface hosts="R11" towards="R10" address="10.3.2.2" netmask="255.255.255.252"/>
+  <!-- R10 - R12 -->
+  <interface hosts="R10" towards="R12" address="10.3.3.1" netmask="255.255.255.252"/>
+  <interface hosts="R12" towards="R10" address="10.3.3.2" netmask="255.255.255.252"/>
+  <!-- R11 - R13 -->
+  <interface hosts="R11" towards="R13" address="10.3.4.1" netmask="255.255.255.252"/>
+  <interface hosts="R13" towards="R11" address="10.3.4.2" netmask="255.255.255.252"/>
+  <!-- R12 - R13 -->
+  <interface hosts="R12" towards="R13" address="10.3.5.1" netmask="255.255.255.252"/>
+  <interface hosts="R13" towards="R12" address="10.3.5.2" netmask="255.255.255.252"/>
+  <!-- R13 - R14 -->
+  <interface hosts="R13" towards="R14" address="10.3.6.1" netmask="255.255.255.252"/>
+  <interface hosts="R14" towards="R13" address="10.3.6.2" netmask="255.255.255.252"/>
+
+  <!-- ============ eBGP linkleri ============ -->
+  <!-- R3 - R5 (ana cikis) -->
+  <interface hosts="R3" towards="R5" address="192.168.1.1" netmask="255.255.255.252"/>
+  <interface hosts="R5" towards="R3" address="192.168.1.2" netmask="255.255.255.252"/>
+  <!-- R4 - R5 -->
+  <interface hosts="R4" towards="R5" address="192.168.2.1" netmask="255.255.255.252"/>
+  <interface hosts="R5" towards="R4" address="192.168.2.2" netmask="255.255.255.252"/>
+  <!-- R4 - R9 (AS3 transit yolu) -->
+  <interface hosts="R4" towards="R9" address="192.168.3.1" netmask="255.255.255.252"/>
+  <interface hosts="R9" towards="R4" address="192.168.3.2" netmask="255.255.255.252"/>
+  <!-- R8 - R14 (AS3 transit yolu) -->
+  <interface hosts="R8" towards="R14" address="192.168.4.1" netmask="255.255.255.252"/>
+  <interface hosts="R14" towards="R8" address="192.168.4.2" netmask="255.255.255.252"/>
+
+  <!-- Host'larin varsayilan rotasi: tek arayuzleri (eth0, Ethernet) uzerinden -->
+  <route hosts="PC2 PC3" destination="*" netmask="0.0.0.0" interface="eth0"/>
+</config>
