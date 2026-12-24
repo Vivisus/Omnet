@@ -67,7 +67,7 @@ network LargeTopology
         }
 
         // ---------------- AS65001 (kaynak) ----------------
-        PC2: StandardHost { @display("p=100,420;i=device/pc"); }   // video kaynagi
+        Laptop0: StandardHost { @display("p=100,420;i=device/laptop"); }   // video kaynagi
         R1: Router { hasOspf = true; @display("p=220,360"); }
         R2: Router { hasOspf = true; @display("p=340,300"); }
         R3: Router { hasOspf = true; hasBgp = true; @display("p=470,280"); }  // sinir
@@ -78,7 +78,7 @@ network LargeTopology
         R6: Router { hasOspf = true; @display("p=860,140"); }
         R7: Router { hasOspf = true; @display("p=900,290"); }
         R8: Router { hasOspf = true; hasBgp = true; @display("p=860,400"); }  // sinir
-        PC3: StandardHost { @display("p=1040,140;i=device/pc"); } // video alicisi
+        Laptop1: StandardHost { @display("p=1040,140;i=device/laptop"); } // video alicisi
 
         // ---------------- AS65003 (transit) ----------------
         R9: Router { hasOspf = true; hasBgp = true; @display("p=560,580"); }  // sinir
@@ -90,8 +90,8 @@ network LargeTopology
 
     connections:
         // Erisim linkleri
-        PC2.ethg++ <--> Eth100M <--> R1.ethg++;
-		R6.ethg++ <--> Eth100M <--> PC3.ethg++;
+        Laptop0.ethg++ <--> Eth100M <--> R1.ethg++;
+		R6.ethg++ <--> Eth100M <--> Laptop1.ethg++;
 
         // AS65001 ici (OSPF)
         R1.pppg++ <--> IntraLink <--> R2.pppg++;
