@@ -1,10 +1,4 @@
 <?xml version="1.0"?>
-<!--
-  Buyuk topoloji - IP adres plani (Ipv4NetworkConfigurator)
-  AS65001: 10.1.0.0/16   AS65002: 10.2.0.0/16   AS65003: 10.3.0.0/16   eBGP: 192.168.0.0/16
-  Router-router linkleri /30, host aglari /24 (kucuk topolojiyle ayni host adresleri:
-  PC2 = 10.1.100.2, PC3 = 10.2.100.2; boylece ayni TAP arayuzleri ve VLC scriptleri kullanilir).
--->
 <config>
   <!-- ============ AS65001 ============ -->
   <!-- PC2 (video kaynagi) agi -->
