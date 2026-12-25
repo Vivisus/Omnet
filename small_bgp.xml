@@ -1,14 +1,4 @@
 <?xml version="1.0"?>
-<!--
-  Kucuk topoloji - BGP yapilandirmasi
-  - interAddr: router'in AS icindeki bir adresi (router'i tanimlar, iBGP icin kullanilir)
-  - Neighbor: ayni AS'deki iBGP komsusu
-      nextHopSelf=true  : iBGP ile iletilen route'larda next hop = kendisi
-      localPreference   : bu komsuya gonderilen route'lara yazilan LOCAL_PREF
-                          (yuksek olan tercih edilir)
-  - Session: eBGP oturumu, iki ucun eBGP linkindeki adresleri
-  BGP timer'lari (holdTime, keepAliveTime, startDelay) omnetpp.ini'de.
--->
 <BGPConfig>
 
   <AS id="65001">
