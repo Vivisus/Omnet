@@ -1,14 +1,4 @@
 <?xml version="1.0"?>
-<!--
-  Kucuk topoloji - OSPF yapilandirmasi (her AS'de Area 0.0.0.0)
-  - Router-router linkleri: cost 10 (yol uzunlugu = adim sayisi)
-  - Host'a bakan arayuzler: BroadcastInterface + Passive
-      (INET'te PointToPoint arayuzun agi ancak OSPF komsusu varsa duyuruluyor;
-       laptop'lar OSPF calistirmadigi icin Broadcast tipi kullanildi -> ag stub olarak duyurulur)
-  - eBGP linkleri: NoOSPF (AS'ler arasinda OSPF komsulugu kurulmaz)
-  Hello/Dead gibi timer'lar burada degil, omnetpp.ini'de veriliyor
-  (Senaryo 1 timer deneyleri icin).
--->
 <OSPFASConfig>
 
   <!-- ================= AS65001 ================= -->
