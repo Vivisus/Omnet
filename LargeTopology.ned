@@ -1,32 +1,3 @@
-// BIL4045 Ag Benzetimi Projesi - Buyuk topoloji (14 router, 3 AS)
-//
-// AS65001 (kaynak)   : R1 (PC2 bagli), R2 (ic), R3 ve R4 (sinir)
-// AS65002 (alici)    : R5 ve R8 (sinir), R6 (PC3 bagli), R7 (ic)
-// AS65003 (transit)  : R9 ve R14 (sinir), R10, R11, R12, R13 (ic)
-//
-// Linkler:
-//   AS65001 ici : R1-R2, R2-R3, R1-R4, R3-R4
-//   AS65002 ici : R5-R6, R5-R7, R6-R7, R7-R8
-//   AS65003 ici : R9-R10, R10-R11, R10-R12, R11-R13, R12-R13, R13-R14
-//   eBGP        : R3-R5 (ana), R4-R5, R4-R9, R8-R14
-//   Erisim      : PC2-R1 (video kaynagi), PC3-R6 (video alicisi)
-//
-// Ana yol (planlanan):
-//   PC2 -> R1 -> R2 -> R3 => R5 -> R6 -> PC3
-//
-// Senaryo eslesmesi:
-//   S2  OSPF link failure       : R2-R3 kopar  -> R1-R4-R3-R5 (cikis ayni)
-//   S4  OSPF node failure       : R2 coker     -> R1-R4-R3-R5 (cikis ayni)
-//   S3  eBGP link failure       : R3-R5 kopar  -> R1-R4-R5
-//   S5a eBGP node failure (AS1) : R3 coker     -> R1-R4-R5
-//   S5b eBGP node failure (AS2) : R5 coker     -> R4-R9-...-R14-R8-R7-R6
-//
-// iBGP oturumlari (BGP XML'de tanimlanacak):
-//   AS65001: R3-R4   AS65002: R5-R8   AS65003: R9-R14
-//
-// NOT: OSPF cost'lari ve BGP ayarlari (LOCAL_PREF vb.) config XML
-//      dosyalarinda verilecek. Link gecikmeleri asagidaki kanallarda.
-
 package omnetprojesi.simulations;
 
 import inet.common.scenario.ScenarioManager;
