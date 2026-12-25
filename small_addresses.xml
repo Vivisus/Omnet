@@ -1,10 +1,4 @@
 <?xml version="1.0"?>
-<!--
-  Kucuk topoloji - IP adres plani (Ipv4NetworkConfigurator)
-  AS65001: 10.1.0.0/16   AS65002: 10.2.0.0/16   eBGP linkleri: 192.168.0.0/16
-  Router-router linkleri /30, host aglari /24.
-  Adresler BGP XML'de kullanildigi icin sabit (elle) verildi.
--->
 <config>
   <!-- ============ AS65001 ============ -->
   <!-- Laptop0 (video kaynagi) agi -->
