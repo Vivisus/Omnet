@@ -1,35 +1,3 @@
-// BIL4045 Ag Benzetimi Projesi - Kucuk topoloji (10 router, 2 AS)
-//
-// AS65001 (kaynak) : Router0 (Laptop0 bagli), Router1, Router8, Router9 (ic),
-//                    Router2 ve Router5 (sinir)
-// AS65002 (alici)  : Router3 ve Router7 (sinir), Router6 (ic),
-//                    Router4 (Laptop1 bagli)
-//
-// Linkler:
-//   AS65001 ici : Router0-Router1, Router1-Router2          (kisa yol, 2 adim)
-//                 Router0-Router8, Router8-Router9, Router9-Router5 (uzun yol, 3 adim)
-//                 Router2-Router5
-//   AS65002 ici : Router3-Router6, Router6-Router4, Router7-Router6, Router7-Router4
-//                 (Router3'un AS2 icindeki tek linki Router3-Router6: bilincli tercih)
-//   eBGP        : Router2-Router3 (ana), Router5-Router3, Router5-Router7
-//   Erisim      : Laptop0-Router0 (video kaynagi), Router4-Laptop1 (video alicisi)
-//
-// Ana yol (planlanan):
-//   Laptop0 -> Router0 -> Router1 -> Router2 => Router3 -> Router6 -> Router4 -> Laptop1
-//
-// Senaryo eslesmesi:
-//   S2  OSPF link failure            : Router1-Router2 kopar
-//                                      -> Router0-8-9-5-2 => Router3 (cikis ayni)
-//   S2b OSPF link failure (BGP etkili): Router3-Router6 kopar
-//                                      -> cikis Router5 => Router7 olur (BGP yakinsamasi)
-//   S4  OSPF node failure            : Router1 coker -> S2 ile ayni alternatif yol
-//   S3  eBGP link failure            : Router2-Router3 kopar -> Router5 => Router3
-//   S5a eBGP node failure (AS1)      : Router2 coker -> Router0-8-9-5 => Router3
-//   S5b eBGP node failure (AS2)      : Router3 coker -> Router5 => Router7 -> Router4
-//
-// iBGP oturumlari (BGP XML'de tanimlanacak):
-//   AS65001: Router2-Router5   AS65002: Router3-Router7 (dogrudan link yok, OSPF uzerinden)
-
 package omnetprojesi.simulations;
 
 import inet.common.scenario.ScenarioManager;
