@@ -1,12 +1,4 @@
 <?xml version="1.0"?>
-<!--
-  Buyuk topoloji - OSPF yapilandirmasi (her AS'de Area 0.0.0.0)
-  - Router-router linkleri: cost 10; AS65001'de R1-R4 yedek yol: cost 30
-    (R1 -> R3: R2 uzerinden 20, R4 uzerinden 40 -> esitlik yok, ana yol R1-R2-R3)
-  - Host'a bakan arayuzler: BroadcastInterface + Passive (ag stub olarak duyurulur)
-  - eBGP linkleri: NoOSPF
-  Timer'lar omnetpp.ini'de.
--->
 <OSPFASConfig>
 
   <!-- ================= AS65001 ================= -->
