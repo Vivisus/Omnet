@@ -8,8 +8,8 @@
 <config>
   <!-- ============ AS65001 ============ -->
   <!-- PC2 (video kaynagi) agi -->
-  <interface hosts="PC2" towards="R1" address="10.1.100.2" netmask="255.255.255.0"/>
-  <interface hosts="R1" towards="PC2" address="10.1.100.1" netmask="255.255.255.0"/>
+  <interface hosts="Laptop0" towards="R1" address="10.1.100.2" netmask="255.255.255.0"/>
+  <interface hosts="R1" towards="Laptop0" address="10.1.100.1" netmask="255.255.255.0"/>
   <!-- R1 - R2 (ana yol) -->
   <interface hosts="R1" towards="R2" address="10.1.1.1" netmask="255.255.255.252"/>
   <interface hosts="R2" towards="R1" address="10.1.1.2" netmask="255.255.255.252"/>
@@ -37,8 +37,8 @@
   <interface hosts="R7" towards="R8" address="10.2.4.1" netmask="255.255.255.252"/>
   <interface hosts="R8" towards="R7" address="10.2.4.2" netmask="255.255.255.252"/>
   <!-- PC3 (video alicisi) agi -->
-  <interface hosts="R6" towards="PC3" address="10.2.100.1" netmask="255.255.255.0"/>
-  <interface hosts="PC3" towards="R6" address="10.2.100.2" netmask="255.255.255.0"/>
+  <interface hosts="R6" towards="Laptop1" address="10.2.100.1" netmask="255.255.255.0"/>
+  <interface hosts="Laptop1" towards="R6" address="10.2.100.2" netmask="255.255.255.0"/>
 
   <!-- ============ AS65003 (transit) ============ -->
   <!-- R9 - R10 -->
@@ -75,5 +75,5 @@
   <interface hosts="R14" towards="R8" address="192.168.4.2" netmask="255.255.255.252"/>
 
   <!-- Host'larin varsayilan rotasi: tek arayuzleri (eth0, Ethernet) uzerinden -->
-  <route hosts="PC2 PC3" destination="*" netmask="0.0.0.0" interface="eth0"/>
+  <route hosts="Laptop0 Laptop1" destination="*" netmask="0.0.0.0" interface="eth0"/>
 </config>
